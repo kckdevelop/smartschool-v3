@@ -14,6 +14,7 @@
             @if($selectedGelombang)
             <a href="{{ route('pkl.laporan.print', [
                 'id_gelombang' => $selectedGelombang->id_gelombang,
+                'id_jurusan'   => request('id_jurusan'),
                 'id_dudi'      => request('id_dudi'),
                 'status'       => request('status')
             ]) }}" target="_blank" class="btn btn-primary btn-sm">
@@ -33,6 +34,15 @@
                         <option value="{{ $g->id_gelombang }}" {{ optional($selectedGelombang)->id_gelombang == $g->id_gelombang ? 'selected' : '' }}>
                             {{ $g->nama_gelombang }}
                         </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div style="flex:1; min-width:180px; display:flex; flex-direction:column; gap:4px;">
+                    <label class="form-label-sm" style="font-weight:700; color:var(--text-secondary); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px;">Jurusan</label>
+                    <select name="id_jurusan" class="form-control form-control-sm" onchange="this.form.submit()">
+                        <option value="">-- Semua Jurusan --</option>
+                        @foreach($jurusanList as $j)
+                        <option value="{{ $j->id_jurusan }}" {{ request('id_jurusan') == $j->id_jurusan ? 'selected' : '' }}>{{ $j->nama_jurusan }}</option>
                         @endforeach
                     </select>
                 </div>

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Rekapitulasi Laporan PKL — {{ optional($selectedGelombang)->nama_gelombang ?? 'Semua' }}</title>
+    <title>Rekapitulasi Laporan PKL — {{ optional($selectedGelombang)->nama_gelombang ?? 'Semua' }}{{ $selectedJurusan ? ' — ' . $selectedJurusan->nama_jurusan : '' }}</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Times New Roman', Times, serif; font-size: 11pt; color: #000; background: #fff; line-height: 1.4; }
@@ -39,6 +39,9 @@
         Gelombang: <strong>{{ optional($selectedGelombang)->nama_gelombang ?? 'Semua Gelombang' }}</strong>
         @if($selectedGelombang)
         (Periode: {{ \Carbon\Carbon::parse($selectedGelombang->tanggal_mulai)->format('d/m/Y') }} - {{ \Carbon\Carbon::parse($selectedGelombang->tanggal_selesai)->format('d/m/Y') }})
+        @endif
+        @if($selectedJurusan)
+        <br>Jurusan: <strong>{{ $selectedJurusan->nama_jurusan }}</strong>
         @endif
     </h3>
 
